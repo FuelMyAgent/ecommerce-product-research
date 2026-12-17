@@ -51,7 +51,7 @@ Not included: checkout, buying or listing on any marketplace, seller-central or 
 
 ## How to set it up
 
-1. Install the plugin from the Claude directory (claude.ai > Customize > Plugins) or in Claude Code with `claude plugin install ecommerce-product-research@imzlab-ecommerce-research` after adding the marketplace `afzalbuilds/ecommerce-product-research`.
+1. Install the plugin from the Claude directory (claude.ai > Customize > Plugins) or in Claude Code with `claude plugin install ecommerce-product-research@imzlab-ecommerce-research` after adding the marketplace `FuelMyAgent/ecommerce-product-research`.
 2. Open the plugin's **Connectors** tab and connect the **ecommerce-research** server. It is Apify's official MCP server (`mcp.apify.com`) limited to the seventeen marketplace Actors, so a browser window opens for you to sign in or create a free Apify account. Free accounts include monthly usage credit, so you can try it without adding a card. Claude may note that the server is not a separately registered directory connector; that is expected, because it is Apify's hosted server rather than one Imzlab runs.
 3. Ask Claude.
 
@@ -81,7 +81,7 @@ Checked on 2026-11-25: the package passes the plugin validators of Claude Code, 
 Needs Codex CLI 0.142 or newer (`codex update`). The Codex app uses the same settings, so the plugin appears there too.
 
 ```bash
-codex plugin marketplace add afzalbuilds/ecommerce-product-research
+codex plugin marketplace add FuelMyAgent/ecommerce-product-research
 ```
 
 ```bash
@@ -97,17 +97,17 @@ The last command opens Apify's sign-in page in your browser. Then ask Codex in p
 ### Gemini CLI
 
 ```bash
-gemini extensions install https://github.com/afzalbuilds/ecommerce-product-research
+gemini extensions install https://github.com/FuelMyAgent/ecommerce-product-research
 ```
 
 When Gemini CLI first connects to the ecommerce-research server it opens Apify's sign-in page in your browser; if it does not, run `/mcp auth ecommerce-research` inside Gemini CLI. The extension adds the skills, the `/product-research`, `/price-check`, `/store-audit` commands and the price-monitor subagent. Update it later with `gemini extensions update ecommerce-product-research`.
 
-Qwen Code installs the same extension: `qwen extensions install afzalbuilds/ecommerce-product-research`.
+Qwen Code installs the same extension: `qwen extensions install FuelMyAgent/ecommerce-product-research`.
 
 ### GitHub Copilot CLI and VS Code
 
 ```bash
-copilot plugin marketplace add afzalbuilds/ecommerce-product-research
+copilot plugin marketplace add FuelMyAgent/ecommerce-product-research
 ```
 
 ```bash
@@ -116,12 +116,12 @@ copilot plugin install ecommerce-product-research@imzlab-ecommerce-research
 
 In a Copilot CLI session, run `/mcp auth ecommerce-research` to sign in to Apify. The plugin adds the skills, the `/product-research`, `/price-check`, `/store-audit` commands, the price-monitor agent and the ecommerce-research server.
 
-In VS Code, turn on the `chat.plugins.enabled` setting, run **Chat: Install Plugin from Source** from the Command Palette and enter `afzalbuilds/ecommerce-product-research`.
+In VS Code, turn on the `chat.plugins.enabled` setting, run **Chat: Install Plugin from Source** from the Command Palette and enter `FuelMyAgent/ecommerce-product-research`.
 
 ### Grok Build
 
 ```bash
-grok plugin install afzalbuilds/ecommerce-product-research
+grok plugin install FuelMyAgent/ecommerce-product-research
 ```
 
 Grok asks you to confirm that you trust the plugin; its ecommerce-research server stays off until you do. Then open `/mcps`, select **ecommerce-research** and press `i` to sign in to Apify. Then ask Grok for a price check.
@@ -137,7 +137,7 @@ On grok.com you can use the Actors today without the skills: open Connectors, ad
 Needs Hermes 0.21.6 or newer, which loads Agent Plugins packages (a root `plugin.json`).
 
 ```bash
-hermes plugins install afzalbuilds/ecommerce-product-research --no-enable
+hermes plugins install FuelMyAgent/ecommerce-product-research --no-enable
 ```
 
 ```bash
@@ -154,14 +154,14 @@ Hermes opens Apify's consent page in your browser. After you allow access it lis
 
 Every request is a paid Actor run on your Apify account, so the package marks the server `untrusted`: Hermes asks before each call and refuses them in unattended runs. Your own server entry replaces the package's entry, including that setting; add `trust: untrusted` under `mcp_servers.ecommerce-research` in `~/.hermes/config.yaml` to keep the prompts.
 
-To install only one skill instead of the whole package: `hermes skills install afzalbuilds/ecommerce-product-research/skills/product-research`. The ecommerce-research server still has to be added as above.
+To install only one skill instead of the whole package: `hermes skills install FuelMyAgent/ecommerce-product-research/skills/product-research`. The ecommerce-research server still has to be added as above.
 
 ### OpenCode
 
 OpenCode has no plugin bundle, so the skills, the server and the extras are added separately:
 
 ```bash
-npx skills add afzalbuilds/ecommerce-product-research -a opencode -g
+npx skills add FuelMyAgent/ecommerce-product-research -a opencode -g
 ```
 
 ```bash
@@ -178,14 +178,14 @@ For the `/product-research`, `/price-check`, `/store-audit` commands and the pri
 
 | App | How to install |
 |---|---|
-| Google Antigravity | `agy plugin install https://github.com/afzalbuilds/ecommerce-product-research` |
-| Kiro | Powers panel, **Add Custom Power**, **Import power from GitHub**, then `https://github.com/afzalbuilds/ecommerce-product-research` |
-| Devin (formerly Windsurf) | `devin plugins install afzalbuilds/ecommerce-product-research` |
-| Factory Droid | `droid plugin marketplace add afzalbuilds/ecommerce-product-research`, then `droid plugin install ecommerce-product-research@imzlab-ecommerce-research --scope user` |
-| Augment (Auggie CLI) | `auggie plugin marketplace add afzalbuilds/ecommerce-product-research`, then enable the plugin in `/plugins` |
-| JetBrains Junie CLI | `/extensions marketplace add afzalbuilds/ecommerce-product-research`, then `/extensions install ecommerce-product-research` |
+| Google Antigravity | `agy plugin install https://github.com/FuelMyAgent/ecommerce-product-research` |
+| Kiro | Powers panel, **Add Custom Power**, **Import power from GitHub**, then `https://github.com/FuelMyAgent/ecommerce-product-research` |
+| Devin (formerly Windsurf) | `devin plugins install FuelMyAgent/ecommerce-product-research` |
+| Factory Droid | `droid plugin marketplace add FuelMyAgent/ecommerce-product-research`, then `droid plugin install ecommerce-product-research@imzlab-ecommerce-research --scope user` |
+| Augment (Auggie CLI) | `auggie plugin marketplace add FuelMyAgent/ecommerce-product-research`, then enable the plugin in `/plugins` |
+| JetBrains Junie CLI | `/extensions marketplace add FuelMyAgent/ecommerce-product-research`, then `/extensions install ecommerce-product-research` |
 | Mistral Vibe | clone this repository into `~/.vibe/plugins/ecommerce-product-research`, run `/reload-plugins`, then `/mcp login ecommerce-research` |
-| Cline, Kilo Code, Amp, Goose and other agents that read Agent Skills | `npx skills add afzalbuilds/ecommerce-product-research` installs the skills; then add the server URL below as a remote MCP server with OAuth in that app |
+| Cline, Kilo Code, Amp, Goose and other agents that read Agent Skills | `npx skills add FuelMyAgent/ecommerce-product-research` installs the skills; then add the server URL below as a remote MCP server with OAuth in that app |
 
 ### Server URL
 
@@ -227,7 +227,7 @@ A typical single-product price check across Amazon (with all offers), Walmart, T
 - Results are stored in your Apify account's datasets for your plan's retention period, where you can download them as CSV, Excel or JSON. The plugin stores nothing itself and sends nothing to any other service.
 - Prices are what each storefront showed at the time of the check, in its currency, before tax. Sales figures are the marketplaces' own rounded signals; the Shopify sales figure is an estimate from review counts.
 - You authorize Apify through OAuth in the plugin's Connectors tab. The plugin itself holds no Apify account details and never logs in to a marketplace.
-- Full policy: https://imzlab.com/privacy#ecommerce-research. Terms: https://imzlab.com/terms#ecommerce-research. Support: https://imzlab.com/support#ecommerce-research
+- Full policy: https://fuelmyagent.com/privacy#ecommerce-research. Terms: https://fuelmyagent.com/terms#plugins. Support: https://fuelmyagent.com/support#ecommerce-research
 
 ## Frequently asked questions
 
@@ -267,6 +267,6 @@ Codex and Hermes Agent load the skills and the ecommerce-research server only; t
 
 ## Source and support
 
-Source: https://github.com/afzalbuilds/ecommerce-product-research. Changes in each version: [CHANGELOG.md](CHANGELOG.md). Issues and feature requests: https://github.com/afzalbuilds/ecommerce-product-research/issues. The Actors are published on Apify Store by Imzlab Technologies under the `muhammadafzal` account.
+Source: https://github.com/FuelMyAgent/ecommerce-product-research. Changes in each version: [CHANGELOG.md](CHANGELOG.md). Issues and feature requests: https://github.com/FuelMyAgent/ecommerce-product-research/issues. The Actors are published on Apify Store under the `muhammadafzal` account.
 
 Last verified: 2026-12-11. On that date the prices, input schemas and dataset fields of all seventeen Actors were read from their live Apify listings and builds. The first eleven Actors were run live with small inputs on 2026-11-25, in every mode the skills use (MercadoLibre on its build 1.0.28, which reads the current price rather than the crossed-out one), and their output fields in the skills' reference files come from those runs. The Lowe's, Menards, Magazine Luiza, Rakuten Japan, Daraz and Wildberries sections were written from each Actor's listing and declared output fields.

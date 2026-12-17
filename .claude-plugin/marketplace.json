@@ -1,10 +1,10 @@
 {
   "name": "imzlab-ecommerce-research",
   "owner": {
-    "name": "Imzlab Technologies",
-    "email": "info@imzlab.com"
+    "name": "FuelMyAgent",
+    "email": "info@fuelmyagent.com"
   },
-  "description": "Imzlab Technologies plugins for Claude: e-commerce product and price research.",
+  "description": "FuelMyAgent plugins for Claude: e-commerce product and price research.",
   "plugins": [
     {
       "name": "ecommerce-product-research",

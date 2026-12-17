@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 (2026-12-17)
+
+- The repository moved to the FuelMyAgent organization: https://github.com/FuelMyAgent/ecommerce-product-research. GitHub redirects the old afzalbuilds address, so existing installs and clones keep working. The install commands in the README now use `FuelMyAgent/ecommerce-product-research`. The marketplace name is unchanged, so the install id is still `ecommerce-product-research@imzlab-ecommerce-research`.
+- The author and contact in every manifest are now FuelMyAgent, info@fuelmyagent.com and https://fuelmyagent.com, and the privacy, terms and support links point to fuelmyagent.com.
+
 ## 1.2.0 (2026-12-11)
 
 - Added six sources: Lowe's and Menards (store price, stock and aisle, and the Menards 11% rebate), Magazine Luiza for Brazil, Rakuten Ichiba for Japan, Daraz for Pakistan, Bangladesh, Sri Lanka and Nepal, and Wildberries.
