@@ -51,8 +51,18 @@ Not included: checkout, buying or listing on any marketplace, seller-central or 
 
 ## How to set it up
 
-1. Install the plugin from the Claude directory (claude.ai > Customize > Plugins) or in Claude Code with `claude plugin install ecommerce-product-research@imzlab-ecommerce-research` after adding the marketplace `FuelMyAgent/ecommerce-product-research`.
-2. Open the plugin's **Connectors** tab and connect the **ecommerce-research** server. It is Apify's official MCP server (`mcp.apify.com`) limited to the seventeen marketplace Actors, so a browser window opens for you to sign in or create a free Apify account. Free accounts include monthly usage credit, so you can try it without adding a card. Claude may note that the server is not a separately registered directory connector; that is expected, because it is Apify's hosted server rather than one Imzlab runs.
+1. Install the plugin. In Claude Code (2.1.292 or newer), one command adds the FuelMyAgent marketplace and installs it:
+
+   ```bash
+   claude plugin install ecommerce-product-research --marketplace FuelMyAgent/fuelmyagent
+   ```
+
+   On an older version, run `claude plugin marketplace add FuelMyAgent/fuelmyagent`, then `claude plugin install ecommerce-product-research@fuelmyagent`. Claude Code downloads plugins with Git, so Git must be installed.
+
+   If you installed the plugin earlier from this repository, remove that copy first so it does not load twice; the [changelog](CHANGELOG.md) has the command.
+
+   In the Claude app (chat and Cowork), [open the plugin in Claude](https://claude.ai/customize/plugins/new?marketplace=FuelMyAgent%2Ffuelmyagent&plugin=ecommerce-product-research). The **Add marketplace** window comes up with the address filled in: press **Sync**, then **Add** on the plugin. To do it by hand, open **Customize > Plugins**, choose **Add > Add marketplace > Add from a repository** and enter `FuelMyAgent/fuelmyagent`, then choose the plugin and press **Add**.
+2. Open the plugin's **Connectors** tab and connect the **ecommerce-research** server. It is Apify's official MCP server (`mcp.apify.com`) limited to the seventeen marketplace Actors, so a browser window opens for you to sign in or create a free Apify account. Free accounts include monthly usage credit, so you can try it without adding a card. Claude may note that the server is not a separately registered directory connector; that is expected, because it is Apify's hosted server rather than one FuelMyAgent runs.
 3. Ask Claude.
 
 In Claude Code, `/mcp` shows the connection state, and `/ecommerce-product-research:price-check De'Longhi EC685` runs a lookup directly.
@@ -74,18 +84,18 @@ The skills and the **ecommerce-research** server are the same in every app; only
 | Antigravity, Kiro, Devin, Factory Droid, Augment, Junie, Mistral Vibe | [More agents](#more-agents) | skills and ecommerce-research server, plus commands and agent where the app supports them |
 | Any other agent with skills support | [More agents](#more-agents) | skills, plus the server URL added by hand |
 
-Checked on 2026-11-25: the package passes the plugin validators of Claude Code, Gemini CLI, Grok Build and Hermes Agent, and the eleven Actors then behind the ecommerce-research server were run live the same day. Install, Apify sign-in and a live request were not repeated inside each app; the formats are the ones the sibling Imzlab plugins were install-tested with on 2026-11-16 (Codex 0.167, Gemini CLI 0.68.0, GitHub Copilot CLI 1.0.112, OpenCode 1.18.27).
+Checked on 2026-11-25: the package passes the plugin validators of Claude Code, Gemini CLI, Grok Build and Hermes Agent, and the eleven Actors then behind the ecommerce-research server were run live the same day. Install, Apify sign-in and a live request were not repeated inside each app; the formats are the ones the sibling FuelMyAgent plugins were install-tested with on 2026-11-16 (Codex 0.167, Gemini CLI 0.68.0, GitHub Copilot CLI 1.0.112, OpenCode 1.18.27).
 
 ### OpenAI Codex
 
 Needs Codex CLI 0.142 or newer (`codex update`). The Codex app uses the same settings, so the plugin appears there too.
 
 ```bash
-codex plugin marketplace add FuelMyAgent/ecommerce-product-research
+codex plugin marketplace add FuelMyAgent/fuelmyagent
 ```
 
 ```bash
-codex plugin add ecommerce-product-research@imzlab-ecommerce-research
+codex plugin add ecommerce-product-research@fuelmyagent
 ```
 
 ```bash
@@ -102,16 +112,16 @@ gemini extensions install https://github.com/FuelMyAgent/ecommerce-product-resea
 
 When Gemini CLI first connects to the ecommerce-research server it opens Apify's sign-in page in your browser; if it does not, run `/mcp auth ecommerce-research` inside Gemini CLI. The extension adds the skills, the `/product-research`, `/price-check`, `/store-audit` commands and the price-monitor subagent. Update it later with `gemini extensions update ecommerce-product-research`.
 
-Qwen Code installs the same extension: `qwen extensions install FuelMyAgent/ecommerce-product-research`.
+Qwen Code installs the same extension: `qwen extensions install FuelMyAgent/ecommerce-product-research:ecommerce-product-research`.
 
 ### GitHub Copilot CLI and VS Code
 
 ```bash
-copilot plugin marketplace add FuelMyAgent/ecommerce-product-research
+copilot plugin marketplace add FuelMyAgent/fuelmyagent
 ```
 
 ```bash
-copilot plugin install ecommerce-product-research@imzlab-ecommerce-research
+copilot plugin install ecommerce-product-research@fuelmyagent
 ```
 
 In a Copilot CLI session, run `/mcp auth ecommerce-research` to sign in to Apify. The plugin adds the skills, the `/product-research`, `/price-check`, `/store-audit` commands, the price-monitor agent and the ecommerce-research server.
@@ -121,10 +131,10 @@ In VS Code, turn on the `chat.plugins.enabled` setting, run **Chat: Install Plug
 ### Grok Build
 
 ```bash
-grok plugin install FuelMyAgent/ecommerce-product-research
+grok plugin install FuelMyAgent/ecommerce-product-research --trust
 ```
 
-Grok asks you to confirm that you trust the plugin; its ecommerce-research server stays off until you do. Then open `/mcps`, select **ecommerce-research** and press `i` to sign in to Apify. Then ask Grok for a price check.
+`--trust` confirms that you trust the plugin; without it, Grok installs nothing. Then open `/mcps`, select **ecommerce-research** and press `i` to sign in to Apify. Then ask Grok for a price check.
 
 ### Grok Bot and Cursor
 
@@ -137,11 +147,7 @@ On grok.com you can use the Actors today without the skills: open Connectors, ad
 Needs Hermes 0.21.6 or newer, which loads Agent Plugins packages (a root `plugin.json`).
 
 ```bash
-hermes plugins install FuelMyAgent/ecommerce-product-research --no-enable
-```
-
-```bash
-hermes plugins enable ecommerce-product-research
+hermes plugins install FuelMyAgent/ecommerce-product-research --enable
 ```
 
 The package declares the ecommerce-research server, but Hermes signs in to a remote server only when your own configuration asks for it. Register the server under the same name with browser sign-in, so Hermes uses your Apify account for it. Run this in a terminal, not from a script, because Hermes starts the sign-in only when it can talk to you:
@@ -181,8 +187,8 @@ For the `/product-research`, `/price-check`, `/store-audit` commands and the pri
 | Google Antigravity | `agy plugin install https://github.com/FuelMyAgent/ecommerce-product-research` |
 | Kiro | Powers panel, **Add Custom Power**, **Import power from GitHub**, then `https://github.com/FuelMyAgent/ecommerce-product-research` |
 | Devin (formerly Windsurf) | `devin plugins install FuelMyAgent/ecommerce-product-research` |
-| Factory Droid | `droid plugin marketplace add FuelMyAgent/ecommerce-product-research`, then `droid plugin install ecommerce-product-research@imzlab-ecommerce-research --scope user` |
-| Augment (Auggie CLI) | `auggie plugin marketplace add FuelMyAgent/ecommerce-product-research`, then enable the plugin in `/plugins` |
+| Factory Droid | `droid plugin marketplace add FuelMyAgent/fuelmyagent`, then `droid plugin install ecommerce-product-research@fuelmyagent --scope user` |
+| Augment (Auggie CLI) | `auggie plugin marketplace add FuelMyAgent/fuelmyagent`, then enable the plugin in `/plugins` |
 | JetBrains Junie CLI | `/extensions marketplace add FuelMyAgent/ecommerce-product-research`, then `/extensions install ecommerce-product-research` |
 | Mistral Vibe | clone this repository into `~/.vibe/plugins/ecommerce-product-research`, run `/reload-plugins`, then `/mcp login ecommerce-research` |
 | Cline, Kilo Code, Amp, Goose and other agents that read Agent Skills | `npx skills add FuelMyAgent/ecommerce-product-research` installs the skills; then add the server URL below as a remote MCP server with OAuth in that app |

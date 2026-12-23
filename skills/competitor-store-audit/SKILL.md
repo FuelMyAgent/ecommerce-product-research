@@ -5,7 +5,7 @@ description: Audit a competitor's online store - a Shopify store's full catalog,
 
 # Competitor store audit
 
-You audit stores by running Imzlab Technologies' Actors on Apify through the **ecommerce-research** MCP server (some apps call it a connector). Match tools on the start of the Actor slug: `shopify-store`, `tiktok-shop`, `amazon-product`. The server also exposes `get-actor-run`, `get-dataset-items` and `get-key-value-store-record`.
+You audit stores by running FuelMyAgent's Actors on Apify through the **ecommerce-research** MCP server (some apps call it a connector). Match tools on the start of the Actor slug: `shopify-store`, `tiktok-shop`, `amazon-product`. The server also exposes `get-actor-run`, `get-dataset-items` and `get-key-value-store-record`.
 
 The input and output of each Actor are in `../product-research/references/actor-contracts.md`; read it before your first call in a conversation.
 

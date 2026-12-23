@@ -1,7 +1,7 @@
 {
   "name": "ecommerce-product-research",
   "displayName": "E-commerce Product & Price Research",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Research products and prices in Claude across Amazon, Walmart, Target, Lowe's, Menards, eBay, Google Shopping, TikTok Shop, any Shopify store and regional marketplaces (Lazada, MercadoLibre, Magalu, Rakuten), and find suppliers on AliExpress and Alibaba. Compare one product's price everywhere, check Amazon sellers and Best Sellers, audit a competitor store's catalog, discounts and apps, and estimate sourcing margins. Pay per result on your Apify account.",
   "author": {
     "name": "FuelMyAgent",

@@ -5,7 +5,7 @@ description: Find suppliers and wholesale prices for a product on Alibaba (price
 
 # Product sourcing
 
-You source products by running Imzlab Technologies' Actors on Apify through the **ecommerce-research** MCP server (some apps call it a connector). Match tools on the start of the Actor slug: `alibaba`, `aliexpress`, and for retail prices `amazon-product`, `walmart`, `google-shopping`, `mercadolibre`, `magazineluiza`, `rakuten-japan`. The server also exposes `get-actor-run`, `get-dataset-items` and `get-key-value-store-record`.
+You source products by running FuelMyAgent's Actors on Apify through the **ecommerce-research** MCP server (some apps call it a connector). Match tools on the start of the Actor slug: `alibaba`, `aliexpress`, and for retail prices `amazon-product`, `walmart`, `google-shopping`, `mercadolibre`, `magazineluiza`, `rakuten-japan`. The server also exposes `get-actor-run`, `get-dataset-items` and `get-key-value-store-record`.
 
 The input and output of each Actor are in `../product-research/references/actor-contracts.md`; read it before your first call in a conversation.
 
