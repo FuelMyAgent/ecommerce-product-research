@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.3 (2026-12-28)
+
+- The README and every skill now say who is paid: the author of this plugin publishes the paid Actors on Apify and is paid for every run.
+- Hermes Agent: the README installs the plugin by its catalog name, which gives you the version reviewed for the Hermes catalog.
+
 ## 1.2.2 (2026-12-23)
 
 - Every FuelMyAgent plugin now installs from one marketplace, `FuelMyAgent/fuelmyagent`. In Claude Code it takes one command: `claude plugin install ecommerce-product-research --marketplace FuelMyAgent/fuelmyagent`. The README has the new steps for the Claude app (a link opens it with the marketplace filled in), Codex, GitHub Copilot CLI, Factory Droid and Augment too. A plugin installed as `ecommerce-product-research@imzlab-ecommerce-research` keeps working and updating. To switch, first run `claude plugin marketplace remove imzlab-ecommerce-research`, which removes that copy, and then the new command. The server may ask you to sign in to Apify again.

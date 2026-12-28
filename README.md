@@ -4,6 +4,8 @@ Research products, prices, competitor stores and suppliers without leaving Claud
 
 It works in Claude chat, in Cowork and in Claude Code, and the same repository also installs as a native plugin in OpenAI Codex, Gemini CLI, GitHub Copilot, Grok, Cursor, Hermes Agent and OpenCode, with the skills usable in many more agents (see [Other AI agents](#other-ai-agents-codex-gemini-cli-copilot-and-more)). There are no developer accounts to set up and nothing to configure. Lookups run as pay-per-result Apify Actors on your own Apify account, and you only pay for rows that come back.
 
+**The author of this plugin is paid when you use it.** The plugin is free, but every search or price check runs a paid Actor (a hosted tool) that this plugin's author publishes on Apify Store. The author is FuelMyAgent; the Store shows the publisher as Muhammad Afzal, user `muhammadafzal`. The author is paid for every run, and each run is billed to your own Apify account at the prices under [Pricing](#pricing).
+
 ## What you can ask
 
 - "Where is the De'Longhi EC685 cheapest right now? Check Amazon, Walmart, Target and Google Shopping."
@@ -147,7 +149,7 @@ On grok.com you can use the Actors today without the skills: open Connectors, ad
 Needs Hermes 0.21.6 or newer, which loads Agent Plugins packages (a root `plugin.json`).
 
 ```bash
-hermes plugins install FuelMyAgent/ecommerce-product-research --enable
+hermes plugins install ecommerce-product-research --enable
 ```
 
 The package declares the ecommerce-research server, but Hermes signs in to a remote server only when your own configuration asks for it. Register the server under the same name with browser sign-in, so Hermes uses your Apify account for it. Run this in a terminal, not from a script, because Hermes starts the sign-in only when it can talk to you:
@@ -160,7 +162,7 @@ Hermes opens Apify's consent page in your browser. After you allow access it lis
 
 Every request is a paid Actor run on your Apify account, so the package marks the server `untrusted`: Hermes asks before each call and refuses them in unattended runs. Your own server entry replaces the package's entry, including that setting; add `trust: untrusted` under `mcp_servers.ecommerce-research` in `~/.hermes/config.yaml` to keep the prompts.
 
-To install only one skill instead of the whole package: `hermes skills install FuelMyAgent/ecommerce-product-research/skills/product-research`. The ecommerce-research server still has to be added as above.
+Installing by name gives you the version reviewed for the Hermes catalog. From version 1.2.3, its skills start only when you name this plugin or FuelMyAgent, or have already chosen it for the task.
 
 ### OpenCode
 
@@ -273,6 +275,6 @@ Codex and Hermes Agent load the skills and the ecommerce-research server only; t
 
 ## Source and support
 
-Source: https://github.com/FuelMyAgent/ecommerce-product-research. Changes in each version: [CHANGELOG.md](CHANGELOG.md). Issues and feature requests: https://github.com/FuelMyAgent/ecommerce-product-research/issues. The Actors are published on Apify Store under the `muhammadafzal` account.
+Source: https://github.com/FuelMyAgent/ecommerce-product-research. Changes in each version: [CHANGELOG.md](CHANGELOG.md). Issues and feature requests: https://github.com/FuelMyAgent/ecommerce-product-research/issues. All the Actors are published on Apify Store by this plugin's author, under the `muhammadafzal` account.
 
 Last verified: 2026-12-11. On that date the prices, input schemas and dataset fields of all seventeen Actors were read from their live Apify listings and builds. The first eleven Actors were run live with small inputs on 2026-11-25, in every mode the skills use (MercadoLibre on its build 1.0.28, which reads the current price rather than the crossed-out one), and their output fields in the skills' reference files come from those runs. The Lowe's, Menards, Magazine Luiza, Rakuten Japan, Daraz and Wildberries sections were written from each Actor's listing and declared output fields.

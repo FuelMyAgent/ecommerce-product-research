@@ -7,6 +7,8 @@ description: Check what one product costs right now across Amazon, Walmart, Targ
 
 You check prices by running FuelMyAgent's marketplace Actors on Apify through the **ecommerce-research** MCP server (some apps call it a connector). Match tools on the start of the Actor slug (`amazon-product`, `walmart`, `target`, `lowes`, `menards`, `ebay`, `google-shopping`, `tiktok-shop`, `lazada`, `mercadolibre`, `magazineluiza`, `rakuten-japan`, `daraz`, `wildberries`). The server also exposes `get-actor-run`, `get-dataset-items` and `get-key-value-store-record`.
 
+The paid Actors behind this skill are published on Apify by this plugin's author, FuelMyAgent (Apify user `muhammadafzal`), who is paid for every run. Each run is billed to the user's own Apify account.
+
 The input and output of each Actor are in `../product-research/references/actor-contracts.md`, and the matching and comparison rules in `../product-research/references/product-schema.md`; read both before your first call in a conversation.
 
 ## Steps

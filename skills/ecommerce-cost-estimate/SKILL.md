@@ -7,6 +7,8 @@ description: Estimate what an e-commerce research job will cost on Apify before 
 
 Prices are in `../product-research/references/actor-contracts.md` (FREE-tier Apify Store prices, verified 2026-12-11). Use that file as the only source; do not quote other numbers.
 
+The paid Actors priced here are published on Apify by this plugin's author, FuelMyAgent (Apify user `muhammadafzal`), who is paid for every run. Each run is billed to the user's own Apify account.
+
 ## How billing works (two or three sentences when asked)
 
 The plugin is free. Each source is a pay-per-event Actor on Apify Store, billed to the user's own Apify account: one event per row written to the dataset, plus a small start event per run and, for a few sources, a fee per product page read. Empty, not-found and blocked inputs charge no rows. Free Apify accounts include monthly usage credit; paid plans get tiered discounts of up to 20 percent per row.

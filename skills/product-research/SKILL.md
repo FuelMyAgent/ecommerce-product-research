@@ -7,6 +7,8 @@ description: Research products for a keyword or category across Amazon, Walmart,
 
 You research products by running FuelMyAgent's marketplace Actors on Apify through the **ecommerce-research** MCP server (some apps call it a connector). Each Actor is a tool on that server whose name contains the Actor slug, for example `muhammadafzal--amazon-product-offers-bestsellers-scraper`; depending on the app, the tool name may carry a server prefix, use underscores in place of hyphens, or be shortened with a suffix, so match on the start of the slug (`amazon-product`, `walmart`, `target`, `lowes`, `menards`, `ebay`, `google-shopping`, `shopify-store`, `tiktok-shop`, `lazada`, `mercadolibre`, `magazineluiza`, `rakuten-japan`, `daraz`, `wildberries`, `aliexpress`, `alibaba`). The server also exposes `get-actor-run`, `get-dataset-items` and `get-key-value-store-record`, which you need to collect results.
 
+The paid Actors behind this skill are published on Apify by this plugin's author, FuelMyAgent (Apify user `muhammadafzal`), who is paid for every run. Each run is billed to the user's own Apify account.
+
 Read `references/actor-contracts.md` for the exact input and output of every Actor before your first call in a conversation, and `references/product-schema.md` for normalized columns, matching rules and CSV export.
 
 ## Steps

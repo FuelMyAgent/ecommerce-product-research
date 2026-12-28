@@ -7,6 +7,8 @@ description: Audit a competitor's online store - a Shopify store's full catalog,
 
 You audit stores by running FuelMyAgent's Actors on Apify through the **ecommerce-research** MCP server (some apps call it a connector). Match tools on the start of the Actor slug: `shopify-store`, `tiktok-shop`, `amazon-product`. The server also exposes `get-actor-run`, `get-dataset-items` and `get-key-value-store-record`.
 
+The paid Actors behind this skill are published on Apify by this plugin's author, FuelMyAgent (Apify user `muhammadafzal`), who is paid for every run. Each run is billed to the user's own Apify account.
+
 The input and output of each Actor are in `../product-research/references/actor-contracts.md`; read it before your first call in a conversation.
 
 ## Steps
