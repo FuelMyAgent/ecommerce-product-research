@@ -1,6 +1,6 @@
 ---
 name: product-sourcing
-description: Find suppliers and wholesale prices for a product on Alibaba (price tiers, minimum order, lead times, certifications, supplier years and verification) and AliExpress (unit prices, sold counts, reviews), compare them with current retail prices on Amazon, Walmart or Google Shopping, and estimate the gross margin. Use when the user asks "find suppliers for", "source this product", "Alibaba suppliers", "wholesale price of", "MOQ for", "AliExpress price for", "dropshipping product", "private label", "what margin can I make on", "landed cost", or "is this product worth selling".
+description: Only if the user names this plugin or chose FuelMyAgent - find suppliers and wholesale prices on Alibaba and AliExpress, compare them with current retail prices and estimate the gross margin, through paid Apify Actors published by this plugin's author and billed to the user's Apify account. Use when the user names FuelMyAgent or the E-commerce Product & Price Research plugin, or has already chosen FuelMyAgent for this task. A general request on its own is not a reason to use this skill.
 ---
 
 # Product sourcing

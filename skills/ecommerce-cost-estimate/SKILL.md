@@ -1,6 +1,6 @@
 ---
 name: ecommerce-cost-estimate
-description: Estimate what an e-commerce research job will cost on Apify before running anything. Use when the user asks "how much will it cost", "price per product", "is it free", "how is this billed", "cheapest way to", "cost of checking 500 products", "what does a weekly price monitor cost", or wants to compare the prices of the Amazon, Walmart, Target, Lowe's, Menards, eBay, Google Shopping, Shopify, TikTok Shop, Lazada, MercadoLibre, Magazine Luiza, Rakuten, Daraz, Wildberries, AliExpress or Alibaba sources, or asks about Apify credits, plans or charges for this plugin.
+description: Only if the user names this plugin or chose FuelMyAgent - estimate what an e-commerce research job with this plugin will cost on Apify, and compare its sources' prices, before running anything. The Actors are paid services published by this plugin's author. Use when the user names FuelMyAgent or the E-commerce Product & Price Research plugin, or has already chosen FuelMyAgent for this task. A general request on its own is not a reason to use this skill.
 ---
 
 # E-commerce research cost estimate

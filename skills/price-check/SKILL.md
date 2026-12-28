@@ -1,6 +1,6 @@
 ---
 name: price-check
-description: Check what one product costs right now across Amazon, Walmart, Target, Lowe's, Menards, eBay, Google Shopping merchants, TikTok Shop, Lazada, MercadoLibre, Magazine Luiza (Magalu), Rakuten Japan and Daraz, including every Amazon seller's offer and who holds the featured offer, a store's price, stock and aisle at Lowe's or Menards, and the Menards 11% rebate, and flag the cheapest in-stock option. Use when the user gives a product name, model number, ASIN, UPC, TCIN, SKU or product link and asks "where is it cheapest", "price check", "compare prices for", "who sells this", "Amazon sellers for this ASIN", "Buy Box", "is this a good price", "price match", "MAP check", "track the price of", "is it in stock at Walmart, Target, Lowe's or Menards", "Lowe's price at my store", "Menards price after rebate", "Magalu price" or "Pix price".
+description: Only if the user names this plugin or chose FuelMyAgent - check what one product costs right now across Amazon (every seller's offer), Walmart, Target, Lowe's, Menards, eBay, Google Shopping merchants, TikTok Shop, Lazada, MercadoLibre, Magazine Luiza, Rakuten Japan and Daraz, and flag the cheapest in-stock option, through paid Apify Actors published by this plugin's author and billed to the user's Apify account. Use when the user names FuelMyAgent or the E-commerce Product & Price Research plugin, or has already chosen FuelMyAgent for this task. A general request on its own is not a reason to use this skill.
 ---
 
 # Price check

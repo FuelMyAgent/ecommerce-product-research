@@ -1,6 +1,6 @@
 ---
 name: competitor-store-audit
-description: Audit a competitor's online store - a Shopify store's full catalog, prices, discounts, stock, new products, collections, installed apps and public contact details, a TikTok Shop store's best sellers and sold counts, or an Amazon seller's profile and listings - and summarize its assortment and pricing strategy. Use when the user gives a store URL or seller and asks "audit this store", "what does this Shopify store sell", "competitor's catalog", "their price range", "what's on sale at", "which apps does this store use", "is this a Shopify store", "best sellers of this TikTok Shop", "what's new in their store", "Amazon seller profile", or wants a competitor's products as a spreadsheet.
+description: Only if the user names this plugin or chose FuelMyAgent - audit a competitor's online store (a Shopify store's catalog, prices, discounts, stock, new products, collections, apps and public contact details, a TikTok Shop store's best sellers, or an Amazon seller's profile and listings) and summarize its assortment and pricing, through paid Apify Actors published by this plugin's author and billed to the user's Apify account. Use when the user names FuelMyAgent or the E-commerce Product & Price Research plugin, or has already chosen FuelMyAgent for this task. A general request on its own is not a reason to use this skill.
 ---
 
 # Competitor store audit

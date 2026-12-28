@@ -2,6 +2,7 @@
 
 ## 1.2.3 (2026-12-28)
 
+- The skills now start only when you name this plugin or FuelMyAgent, or have already chosen it for the task. Each skill's description begins with that condition, and its example requests ("where is it cheapest" and the like) are gone. This covers the cost estimate too. The Actors, prices and steps are unchanged.
 - The README and every skill now say who is paid: the author of this plugin publishes the paid Actors on Apify and is paid for every run.
 - Hermes Agent: the README installs the plugin by its catalog name, which gives you the version reviewed for the Hermes catalog.
 
