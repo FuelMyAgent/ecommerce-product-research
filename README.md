@@ -207,7 +207,7 @@ https://mcp.apify.com/?tools=muhammadafzal/amazon-product-offers-bestsellers-scr
 
 ## Pricing
 
-The plugin itself is free. Each row is billed by Apify on your account at the Actor's pay-per-event price. Prices below are the Apify Store prices on the FREE tier as of 2026-12-11. Paid Apify plans get a discount, and searches that find nothing charge no rows.
+The plugin itself is free. Each row is billed by Apify on your account at the Actor's pay-per-event price. Prices below are the Apify Store prices on the FREE tier as of 2026-12-29. Paid Apify plans get a discount, and searches that find nothing charge no rows.
 
 | Source | Per row | Per run start | Example |
 |---|---|---|---|
@@ -224,7 +224,7 @@ The plugin itself is free. Each row is billed by Apify on your account at the Ac
 | MercadoLibre | USD 0.025 | USD 0.083 | 10 products: about USD 0.33 |
 | Magazine Luiza | USD 0.002 (USD 0.0035 from a product page) | USD 0.005 | 20 search results: about USD 0.045 |
 | Rakuten Japan | USD 0.005 | USD 0.006 | 20 products: about USD 0.11 |
-| Daraz | USD 0.0056 | USD 0.006 | 10 products: about USD 0.062 |
+| Daraz | USD 0.0015 | USD 0.005 | 10 products: about USD 0.02 |
 | Wildberries | USD 0.005 | USD 0.006 | 20 products: about USD 0.11 |
 | AliExpress | USD 0.004 per product, review or seller row | USD 0.005 | 20 products: about USD 0.085 |
 | Alibaba | USD 0.0025 (USD 0.0045 from a product page) | USD 0.005 | 20 products: about USD 0.055 |
@@ -279,4 +279,4 @@ Codex and Hermes Agent load the skills and the ecommerce-research server only; t
 
 Source: https://github.com/FuelMyAgent/ecommerce-product-research. Changes in each version: [CHANGELOG.md](CHANGELOG.md). Issues and feature requests: https://github.com/FuelMyAgent/ecommerce-product-research/issues. All the Actors are published on Apify Store by this plugin's author, under the `muhammadafzal` account.
 
-Last verified: 2026-12-11. On that date the prices, input schemas and dataset fields of all seventeen Actors were read from their live Apify listings and builds. The first eleven Actors were run live with small inputs on 2026-11-25, in every mode the skills use (MercadoLibre on its build 1.0.28, which reads the current price rather than the crossed-out one), and their output fields in the skills' reference files come from those runs. The Lowe's, Menards, Magazine Luiza, Rakuten Japan, Daraz and Wildberries sections were written from each Actor's listing and declared output fields.
+Last verified: 2026-12-29 for prices and 2026-12-11 for everything else. On 2026-12-29 every price was read again from the live Apify listings, and only Daraz had changed: from USD 0.0056 to USD 0.0015 per product and from USD 0.006 to USD 0.005 per run. On 2026-12-11 the prices, input schemas and dataset fields of all seventeen Actors were read from their live Apify listings and builds. The first eleven Actors were run live with small inputs on 2026-11-25, in every mode the skills use (MercadoLibre on its build 1.0.28, which reads the current price rather than the crossed-out one), and their output fields in the skills' reference files come from those runs. The Lowe's, Menards, Magazine Luiza, Rakuten Japan, Daraz and Wildberries sections were written from each Actor's listing and declared output fields.

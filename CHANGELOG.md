@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.4 (2026-12-29)
+
+- Daraz costs less than this plugin said: USD 0.0015 per product and USD 0.005 per run, not USD 0.0056 and USD 0.006. 10 products cost about USD 0.02 instead of USD 0.06. The price on Apify fell on 2026-12-11.
+- Every other price was read again on Apify on 2026-12-29 and has not changed.
+- The reference file now gives the right discount on paid Apify plans: 2.5 to 20 percent less per row, 12.5 to 50 percent for AliExpress, and no discount on ten of the seventeen start fees.
+
 ## 1.2.3 (2026-12-28)
 
 - The README and every skill now say who is paid: the author of this plugin publishes the paid Actors on Apify and is paid for every run.
