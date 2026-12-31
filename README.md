@@ -64,7 +64,7 @@ Not included: checkout, buying or listing on any marketplace, seller-central or 
    If you installed the plugin earlier from this repository, remove that copy first so it does not load twice; the [changelog](CHANGELOG.md) has the command.
 
    In the Claude app (chat and Cowork), [open the plugin in Claude](https://claude.ai/customize/plugins/new?marketplace=FuelMyAgent%2Ffuelmyagent&plugin=ecommerce-product-research). The **Add marketplace** window comes up with the address filled in: press **Sync**, then **Add** on the plugin. To do it by hand, open **Customize > Plugins**, choose **Add > Add marketplace > Add from a repository** and enter `FuelMyAgent/fuelmyagent`, then choose the plugin and press **Add**.
-2. Open the plugin's **Connectors** tab and connect the **ecommerce-research** server. It is Apify's official MCP server (`mcp.apify.com`) limited to the seventeen marketplace Actors, so a browser window opens for you to sign in or create a free Apify account. Free accounts include monthly usage credit, so you can try it without adding a card. Claude may note that the server is not a separately registered directory connector; that is expected, because it is Apify's hosted server rather than one FuelMyAgent runs.
+2. Connect Apify. In Claude Code the plugin brings its own **ecommerce-research** server; connect it with `/mcp` as described below this list. In the Claude app (chat and Cowork), add the FuelMyAgent connector once: open **Customize > Connectors**, choose **Add custom connector**, name it `FuelMyAgent` and paste `https://mcp.apify.com/?tools=call-actor,fetch-actor-details`. On a Team or Enterprise plan, an owner adds it once for the organization in **Organization settings > Connectors**, and each member then presses **Connect**. That one connector serves every FuelMyAgent plugin, and Apify's own connector can stay on beside it. Both are Apify's official MCP server (`mcp.apify.com`): the plugin's server is limited to the seventeen marketplace Actors. The FuelMyAgent connector has no such limit: it can start any Actor on Apify, and the plugin's skills tell your AI to use only FuelMyAgent's. A browser window opens for you to sign in or create a free Apify account. Free accounts include monthly usage credit, so you can try it without adding a card. Claude may note that the server is not a separately registered directory connector; that is expected, because it is Apify's hosted server rather than one FuelMyAgent runs. If the plugin's page in Claude shows an Apify connector under **Connectors**, its **Connect** button may lead to Apify's general connector, which cannot start these Actors: add the FuelMyAgent connector as described above.
 
    In the browser, click your account on the page **Sign in with Apify**, then **Allow access** on the next page. Both pages ask for full access to your Apify account. This access goes to your AI app, not to FuelMyAgent, and you can remove it at any time in Apify, under **Settings > API & Integrations**. With Claude Code, the second page has an orange notice that Apify has not verified the application. It is about Claude Code, not about this plugin.
 3. Ask Claude.
@@ -106,7 +106,7 @@ codex plugin add ecommerce-product-research@fuelmyagent
 codex mcp login ecommerce-research
 ```
 
-The last command opens Apify's sign-in page in your browser. Then ask Codex in plain words. You can also call a skill by name, for example `$product-research`. Codex loads the skills and the ecommerce-research server, but not the plugin's commands or the price-monitor agent.
+The last command opens Apify's sign-in page in your browser. Then ask Codex in plain words. You can also call a skill by name, for example `$marketplace-product-research`. Codex loads the skills and the ecommerce-research server, but not the plugin's commands or the price-monitor agent.
 
 ### Gemini CLI
 
@@ -236,7 +236,7 @@ A typical single-product price check across Amazon (with all offers), Walmart, T
 - Your request (keywords, product IDs, links, store URLs, optional ZIP or postal code) is sent to Apify's hosted MCP server (`mcp.apify.com`), which runs the Actor on your Apify account. The Actors read public storefront and listing pages.
 - Results are stored in your Apify account's datasets for your plan's retention period, where you can download them as CSV, Excel or JSON. The plugin stores nothing itself and sends nothing to any other service.
 - Prices are what each storefront showed at the time of the check, in its currency, before tax. Sales figures are the marketplaces' own rounded signals; the Shopify sales figure is an estimate from review counts.
-- You authorize Apify through OAuth in the plugin's Connectors tab. The plugin itself holds no Apify account details and never logs in to a marketplace.
+- You authorize Apify through OAuth in your app's connector or MCP settings. The plugin itself holds no Apify account details and never logs in to a marketplace.
 - Full policy: https://fuelmyagent.com/privacy#ecommerce-research. Terms: https://fuelmyagent.com/terms#plugins. Support: https://fuelmyagent.com/support#ecommerce-research
 
 ## Frequently asked questions
@@ -265,15 +265,15 @@ A typical single-product price check across Amazon (with all offers), Walmart, T
 
 ## Skills and commands in this plugin
 
-- **product-research**: products for a keyword or category across marketplaces, and Amazon Best Sellers, in one normalized table.
-- **price-check**: one product's current price at every retailer, every Amazon seller's offer, a store's price and stock at Lowe's or Menards, and the cheapest in-stock option.
+- **marketplace-product-research**: products for a keyword or category across marketplaces, and Amazon Best Sellers, in one normalized table.
+- **product-price-check**: one product's current price at every retailer, every Amazon seller's offer, a store's price and stock at Lowe's or Menards, and the cheapest in-stock option.
 - **competitor-store-audit**: a Shopify or TikTok Shop store's catalog, pricing, discounts, launches and apps, or an Amazon seller's profile.
 - **product-sourcing**: Alibaba and AliExpress suppliers against retail prices, with a gross-margin estimate.
 - **ecommerce-cost-estimate**: estimate the Apify cost before running.
 - **/ecommerce-product-research:product-research**, **/ecommerce-product-research:price-check** and **/ecommerce-product-research:store-audit** commands (Claude Code, Cowork, Gemini CLI, Copilot, Grok Build, OpenCode).
 - **price-monitor** agent (Claude Code, Cowork, Gemini CLI, Copilot, Grok Build, OpenCode): unattended price and stock snapshot of a product list with a spending cap, a dated CSV and a change report since the last snapshot.
 
-Codex and Hermes Agent load the skills and the ecommerce-research server only; there, ask in plain words. In Codex the skills can also be called by name, for example `$price-check`.
+Codex and Hermes Agent load the skills and the ecommerce-research server only; there, ask in plain words. In Codex the skills can also be called by name, for example `$product-price-check`.
 
 ## Source and support
 

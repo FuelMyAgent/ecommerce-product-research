@@ -2,7 +2,7 @@
 
 Prices are Apify Store pay-per-event prices on the FREE tier as of 2026-12-29; on paid Apify plans a row costs 2.5 to 20 percent less (AliExpress 12.5 to 50 percent), while ten of the seventeen start fees are the same on every plan. A row is charged when it is written to the dataset (extra fees are noted per Actor). Every run also charges one start event. Input and dataset schemas were read from the Actors' live builds on 2026-12-11. The output shapes of the first eleven Actors were also checked against live runs on 2026-11-25; the Lowe's, Menards, Magazine Luiza, Rakuten Japan, Daraz and Wildberries sections come from each Actor's declared dataset schema and Store listing.
 
-All Actors belong to Apify user `muhammadafzal`. On the **ecommerce-research** MCP server the tool name is the Actor ID with `/` replaced by `--`, for example `muhammadafzal--amazon-product-offers-bestsellers-scraper`. Some apps add a server prefix, turn hyphens into underscores, or shorten a long name and add a suffix; match on the start of the Actor slug. Each tool returns the run (`runId`, `status`, `storages.datasets.default.id`, `storages.keyValueStores.default.id`), not the rows. If a tool response already includes dataset items, use them; otherwise fetch them with `get-dataset-items`.
+All Actors belong to Apify user `muhammadafzal`. An Actor's own tool is named after the Actor ID with `/` replaced by `--`, for example `muhammadafzal--amazon-product-offers-bestsellers-scraper` (some apps add a server prefix, turn hyphens into underscores, or shorten a long name and add a suffix; match on the start of the Actor slug). Where no such tool exists, start the Actor with `call-actor`: `actor` is the full name `muhammadafzal/<slug>` and `input` is the input shown below. Either tool returns the run (`runId`, `status`, `storages.datasets.default.id`, `storages.keyValueStores.default.id`), not the rows. If a tool response already includes dataset items, use them; otherwise fetch them with `get-dataset-items`.
 
 Run options (`memory`, `timeout`, `maxTotalChargeUsd`) go in the tool's `callOptions`, never inside `input`. Send only the input fields listed below. Every Actor handles its own network routing internally, so nothing else is needed.
 
@@ -10,7 +10,7 @@ Run options (`memory`, `timeout`, `maxTotalChargeUsd`) go in the tool's `callOpt
 
 - Always set the result cap (`maxResults`, `maxProducts`, `maxItems` for Daraz) to the number the user asked for (default 20 per marketplace), never leave the Actor's default, which can be 1,000.
 - Prices are in the storefront's currency, as the storefront showed them to a shopper at that moment, without tax. Say "at the time of the check" and give the currency.
-- Always compute a cost from the prices in this file. A run response or summary record can include usage, data-access or cost fields (`usageTotalUsd`, `estimatedUsd`, `dataAccessUsage`); those are internal figures, not what the user is billed, so never report them as the cost.
+- Always compute a cost from the prices in this file. A run response or summary record can include usage, data-access or cost fields (`usageTotalUsd`, `estimatedUsd`, `dataAccessUsage`); those depend on the account or are internal figures, so never report them as the cost.
 - The summary record named per Actor explains the run: rows delivered, per-input status (`ok`, `empty`, `not-found`, `rejected`, `blocked`, `failed`), why it stopped, and warnings. Read it whenever fewer rows than requested came back.
 
 ---

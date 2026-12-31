@@ -1,9 +1,9 @@
 # Generated copy of the Claude plugin file; edit the original in commands/ or agents/ and regenerate.
 interface:
-  display_name: "Price Check"
-  short_description: "One product's price at every retailer and Amazon seller"
+  display_name: "Product Research"
+  short_description: "Products, prices and sales signals across marketplaces"
   brand_color: "#7A3B0C"
-  default_prompt: "Use $price-check to find the cheapest in-stock De'Longhi EC685."
+  default_prompt: "Use $marketplace-product-research to compare espresso machines on Amazon, Walmart and Google Shopping."
 
 dependencies:
   tools:
