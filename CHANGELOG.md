@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.6 (2026-12-31)
+
+- The price check finds the right product on Amazon. The skill and its reference file now tell your AI to leave `sortBy` out when it looks for one product: with any sort, even `featured`, Amazon listed other products first, so the answer often had no Amazon price. The AI matches on the model name, compares every matching row and only then picks the lowest price.
+
 ## 1.2.5 (2026-12-31)
 
 - Works with one shared Apify connector. In the Claude app (chat and Cowork) you add the FuelMyAgent connector once, `https://mcp.apify.com/?tools=call-actor,fetch-actor-details`, and sign in to Apify; on a Team or Enterprise plan an owner adds it once for the organization and each member presses Connect. That one connector serves every FuelMyAgent plugin, and Apify's own connector can stay on beside it. The README's set-up step says how. In Claude Code and the other apps nothing changes: the plugin brings its Apify server as before.
